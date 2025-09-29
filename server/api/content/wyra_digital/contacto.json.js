@@ -1,0 +1,96 @@
+// server/api/content/wyra_digital/contacto.json.js
+export default defineEventHandler(() => ({
+  seo: {
+    title: "Contacto | Mudanzas Reverte — Cádiz ↔ Madrid (incluye Chiclana)",
+    description:
+      "Pide presupuesto para tu mudanza entre Cádiz y Madrid. Viajes compartidos para ahorrar, guardamuebles en Cádiz y transporte de motos. Te respondemos en menos de 24h.",
+    ogTitle: "Contacto | Mudanzas Reverte",
+    ogDescription:
+      "Cuéntanos qué mueves y cuándo. Ruta Cádiz ↔ Madrid, precios honestos y fechas que se cumplen.",
+    ogImage: "https://picsum.photos/1200/630",
+    twitterCard: "summary_large_image",
+    canonical: "https://example.com/contacto"
+  },
+
+  blocks: [
+    // HERO 6
+    {
+      customComponent: "hero6",
+      id: "hero-6",
+      type: "hero",
+      content: {
+        eyebrow: { es: "Hablemos" },
+        title: { es: "Tu mudanza Cádiz ↔ Madrid, sin rodeos" },
+        subtitle: {
+          es: "Dinos qué necesitas mover y cuándo. En Mudanzas Reverte te damos un precio realista para la ruta Cádiz–Madrid (incluye Chiclana) y te proponemos fecha. Si podemos compartir viaje, ahorras."
+        },
+        buttons: [
+          { text: { es: "Pedir presupuesto" }, link: "#contact-form-1", style: "primary" },
+          { text: { es: "Volver al inicio" }, link: "/", style: "secondary" }
+        ],
+        image: {
+          src: "https://picsum.photos/800/600",
+          alt: { es: "Contacto Mudanzas Reverte" }
+        }
+      },
+      style: {
+        paddingTop: "large",
+        paddingBottom: "large",
+        textAlignment: "left",
+        gridMaxWidth: "6xl"
+      },
+      settings: {
+        customId: "hero-6",
+        customClass:
+          "[&_img]:!rounded-none [&_.rounded]:!rounded-none [&_.rounded-md]:!rounded-none [&_.rounded-lg]:!rounded-none [&_.rounded-xl]:!rounded-none [&_.rounded-2xl]:!rounded-none [&_.overflow-hidden]:!overflow-visible"
+      }
+    },
+
+    // CONTACT  1
+    {
+      customComponent: "contact1",
+      id: "contact-form-1",
+      type: "form",
+      content: {
+        eyebrow: { es: "Presupuesto rápido" },
+        title: { es: "Cuéntanos lo básico" },
+        subtitle: {
+          es: "En el menor tiempo posible te responderemos con precio y fecha orientativa."
+        },
+
+        // labels y placeholders
+        labels: {
+          name: { es: "Nombre y apellidos" },
+          email: { es: "Correo electrónico" },
+          message: { es: "Detalles de la mudanza" },
+          terms: { es: "Acepto la" },
+          termsLink: { es: "Política de Privacidad" }
+        },
+        placeholders: {
+          name: { es: "Tu nombre completo" },
+          email: { es: "tu@email.com" },
+          message: {
+            es: "Origen y destino (Cádiz/Madrid), volumen aproximado (cajas, muebles, moto…), fecha estimada y si quieres viaje compartido."
+          }
+        },
+
+        // textos de acción/estado
+        submitText: { es: "Enviar solicitud" },
+        submittingText: { es: "Enviando..." },
+        successText: { es: "¡Gracias! Te contactamos en menos de 24h." }
+      },
+      style: {
+        paddingTop: "large",
+        paddingBottom: "large",
+        horizontalAlignment: "center",
+        textAlignment: "center",
+        headerMaxWidth: "md",
+        gridMaxWidth: "6xl"
+      },
+      settings: {
+        customId: "contact-form-1",
+        customClass: "[&_img]:!rounded-none"
+      }
+    }
+  ]
+}));
