@@ -2,7 +2,7 @@
   <section
     :id="block.settings?.customId"
     :class="[
-      'relative overflow-hidden',
+      'relative overflow-hidden py-24',
       block.settings?.customClass || '',
       paddingClasses
     ]"
@@ -11,12 +11,12 @@
     <div class="absolute inset-0 bg-background" />
 
     <div class="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Encabezado centrado y estrecho -->
+      <!-- Encabezado centrado -->
       <div class="mx-auto max-w-xl text-center space-y-2">
         <p v-if="block.content?.eyebrow" class="text-sm font-medium text-muted-foreground">
           {{ t(block.content.eyebrow) }}
         </p>
-        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight">
           {{ t(block.content?.title) || 'Contact us' }}
         </h2>
         <p v-if="block.content?.subtitle" class="text-base sm:text-lg text-muted-foreground">
@@ -24,9 +24,8 @@
         </p>
       </div>
 
-      <!-- Formulario comprimido -->
+      <!-- Formulario -->
       <div class="mt-10 mx-auto max-w-md sm:max-w-lg">
-        <!-- Pasamos la instancia de vee-validate al wrapper de shadcn -->
         <Form :form="form" @submit="onSubmit" class="space-y-6">
           <!-- Name -->
           <FormField v-slot="{ componentField }" name="name">
@@ -66,7 +65,7 @@
             </FormItem>
           </FormField>
 
-          <!-- Terms (checkbox) -->
+          <!-- Terms -->
           <FormField v-slot="{ value, handleChange }" name="terms">
             <FormItem class="space-y-2">
               <div class="flex items-center gap-2">
@@ -84,7 +83,7 @@
             </FormItem>
           </FormField>
 
-          <!-- Botón centrado -->
+          <!-- Botón -->
           <div class="pt-2 flex justify-center">
             <Button type="submit" :disabled="isSubmitting" class="rounded-none h-10 px-5">
               <span v-if="!isSubmitting">{{ t(block.content?.submitText) || 'Submit' }}</span>
@@ -92,7 +91,7 @@
             </Button>
           </div>
 
-          <!-- Mensajes de estado -->
+          <!-- Estados -->
           <p v-if="submitOk" class="text-center text-sm text-green-600">
             {{ t(block.content?.successText) || 'Message sent successfully.' }}
           </p>
@@ -120,14 +119,11 @@ import { Button } from '~/components/ui/button'
 
 // Props
 type Localized = string | Record<string, string>
-const props = defineProps<{
-  block: any
-  lang?: string
-}>()
+const props = defineProps<{ block: any; lang?: string }>()
 const lang = computed(() => props.lang || 'es')
 const t = (v?: Localized) => (typeof v === 'string' ? v : (v?.[lang.value] || (v as any)?.es || (v as any)?.en || ''))
 
-// Paddings (como en tus otros bloques)
+// Padding maps
 const paddingClasses = computed(() => {
   const pt = props.block?.style?.paddingTop
   const pb = props.block?.style?.paddingBottom
@@ -136,7 +132,7 @@ const paddingClasses = computed(() => {
   return `${map[pt] || 'pt-16'} ${mapB[pb] || 'pb-16'}`
 })
 
-// Zod 
+// Validación
 const formSchema = z.object({
   name: z.string().min(2, { message: 'El nombre es demasiado corto' }).max(80),
   email: z.string().email({ message: 'Correo inválido' }),
@@ -146,24 +142,18 @@ const formSchema = z.object({
 
 const form = useForm({
   validationSchema: toTypedSchema(formSchema),
-  initialValues: {
-    name: '',
-    email: '',
-    message: '',
-    terms: false
-  }
+  initialValues: { name: '', email: '', message: '', terms: false }
 })
 
 const isSubmitting = computed(() => form.isSubmitting.value)
 const submitOk = ref(false)
 const submitError = ref('')
 
-// Submit handler (solo demo; cambia por tu endpoint)
+// Submit
 const onSubmit = form.handleSubmit(async (values) => {
   submitOk.value = false
   submitError.value = ''
   try {
-    // Simulamos llamada al servidor
     await new Promise((r) => setTimeout(r, 800))
     submitOk.value = true
     form.resetForm()
@@ -172,4 +162,3 @@ const onSubmit = form.handleSubmit(async (values) => {
   }
 })
 </script>
-s

@@ -5,12 +5,12 @@
     >
       <!-- logo -->
       <NuxtLink to="/" class="mr-6 text-2xl font-semibold tracking-tight">
-        Logo
+        Mudanzas Reverte
       </NuxtLink>
 
       <!-- acciones derecha -->
       <div class="ml-auto flex items-center gap-6">
-        <!-- nav pegado a los botones -->
+        <!-- nav -->
         <nav class="hidden md:flex items-center gap-6">
           <NuxtLink to="/" class="text-sm hover:underline underline-offset-2">
             Inicio
@@ -36,12 +36,15 @@
         </nav>
 
         <!-- botones -->
-        <Button variant="outline" size="sm" class="rounded-none h-8 px-3 text-sm">
+        <Button
+          size="sm"
+          class="rounded-none h-8 px-3 text-sm border border-black text-black bg-transparent hover:bg-black/5"
+        >
           Button
         </Button>
         <Button
           size="sm"
-          class="rounded-none h-8 px-3 text-sm bg-foreground text-background hover:bg-foreground/90"
+          class="rounded-none h-8 px-3 text-sm bg-primary text-white hover:bg-primary/90"
         >
           Button
         </Button>

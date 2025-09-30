@@ -49,7 +49,7 @@ export default defineEventHandler(() => ({
   }
 },
 
-// FEATURES 33 (fondo #EBEBEB)
+// FEATURES 33 
 {
   customComponent: "features33",
   id: "features-33",
@@ -87,8 +87,8 @@ export default defineEventHandler(() => ({
   style: { 
     paddingTop: "large", 
     paddingBottom: "large", 
-    horizontalAlignment: "center", // 👈 centra eyebrow/title/subtitle
-    textAlignment: "center",       // 👈 centra eyebrow/title/subtitle
+    horizontalAlignment: "center", 
+    textAlignment: "center",       
     gridMaxWidth: "7xl", 
     columns: 3
   },
@@ -102,7 +102,7 @@ export default defineEventHandler(() => ({
 
 
 
-   // TIMELINE 1 (iconos)
+   // TIMELINE 1 
 {
   customComponent: "timeline1",
   id: "timeline-1",
@@ -165,7 +165,7 @@ export default defineEventHandler(() => ({
 },
 
 
- // FEATURES 32 (fondo #EBEBEB + 4 columnas)
+ // FEATURES 32 
 {
   customComponent: "features32",
   id: "portfolio",
@@ -260,7 +260,7 @@ export default defineEventHandler(() => ({
       }
     },
 
-  // CTA 4 (fondo configurable)
+  // CTA 4 
 {
   customComponent: "cta4",
   id: "cta-4",
@@ -284,7 +284,7 @@ export default defineEventHandler(() => ({
   settings: {
     customId: "cta-4",
     customClass:
-      "[&_img]:!rounded-none [&_.rounded]:!rounded-none [&_.rounded-md]:!rounded-none [&_.rounded-lg]:!rounded-none [&_.rounded-xl]:!rounded-none [&_.rounded-2xl]:!rounded-none [&_.overflow-hidden]:!overflow-visible"
+      "[&_h1]:text-3xl sm:[&_h1]:text-4xl lg:[&_h1]:text-5xl [&_h1]:font-bold [&_h1]:tracking-tight"
   }
 },
 

@@ -13,7 +13,7 @@ export default defineEventHandler(() => ({
   },
 
   blocks: [
-    // HERO 6
+    // HERO 6 
     {
       customComponent: "hero6",
       id: "hero-6",
@@ -31,10 +31,17 @@ export default defineEventHandler(() => ({
         image: { src: "https://picsum.photos/800/600", alt: { es: "Equipo de Mudanzas Reverte" } }
       },
       style: { paddingTop: "large", paddingBottom: "large", textAlignment: "left", gridMaxWidth: "6xl" },
-      settings: { customId: "hero-6", customClass: "[&_img]:!rounded-none" }
+      settings: {
+        customId: "hero-6",
+        customClass:
+          "[&_p]:pl-4 sm:[&_p]:pl-6 lg:[&_p]:pl-8 xl:[&_p]:pl-12 " +
+          "[&_h1]:pl-4 sm:[&_h1]:pl-6 lg:[&_h1]:pl-8 xl:[&_h1]:pl-12 " +
+          "[&_div.flex]:pl-4 sm:[&_div.flex]:pl-6 lg:[&_div.flex]:pl-8 xl:[&_div.flex]:pl-12 " +
+          "[&_img]:!rounded-none [&_.rounded]:!rounded-none [&_.rounded-md]:!rounded-none [&_.rounded-lg]:!rounded-none [&_.rounded-xl]:!rounded-none [&_.rounded-2xl]:!rounded-none [&_.overflow-hidden]:!overflow-visible"
+      }
     },
 
-    // HEROCUSTOM - gris (manifiesto/propósito)
+    // HEROCUSTOM 
     {
       customComponent: "herocustom",
       id: "herocustom-gray",
@@ -51,19 +58,28 @@ export default defineEventHandler(() => ({
         ],
         image: { src: "https://picsum.photos/800/600", alt: { es: "Ruta Cádiz Madrid" } }
       },
-      style: { paddingTop: "large", paddingBottom: "large", textAlignment: "left", gridMaxWidth: "6xl" },
+      style: { paddingTop: "large", paddingBottom: "large", textAlignment: "left", gridMaxWidth: "6xl" ,  backgroundColor: "#EBEBEB"  },
       settings: {
         customId: "herocustom-gray",
-        customClass: "[&>div.absolute.inset-0]:!bg-[#EBEBEB] [&_img]:!rounded-none"
+        customClass:
+          "[&>div.absolute.inset-0]:!bg-[#EBEBEB] " +  
+          "[&_p]:pl-4 sm:[&_p]:pl-6 lg:[&_p]:pl-8 xl:[&_p]:pl-12 " +
+          "[&_h1]:pl-4 sm:[&_h1]:pl-6 lg:[&_h1]:pl-8 xl:[&_h1]:pl-12 " +
+          "[&_div.flex]:pl-4 sm:[&_div.flex]:pl-6 lg:[&_div.flex]:pl-8 xl:[&_div.flex]:pl-12 " +
+         
+          "[&_img]:!rounded-none [&_.rounded]:!rounded-none [&_.rounded-md]:!rounded-none [&_.rounded-lg]:!rounded-none [&_.rounded-xl]:!rounded-none [&_.rounded-2xl]:!rounded-none [&_.overflow-hidden]:!overflow-visible " +
+          
+          "[&_a]:rounded-none [&_button]:rounded-none [&_a]:h-9 [&_a]:px-4"
       }
     },
 
-    // TESTIMONIALS (testimonial5)
+    // TESTIMONIALS 
     {
       customComponent: "testimonial5",
       id: "testimonials-1",
       type: "testimonials",
       content: {
+        eyebrow: { es: "Opiniones reales" },
         title: { es: "Lo que dicen de Mudanzas Reverte" },
         subtitle: { es: "Opiniones reales de clientes que han hecho la ruta Cádiz ↔ Madrid con nosotros." },
         items: [
@@ -106,10 +122,15 @@ export default defineEventHandler(() => ({
         ]
       },
       style: { paddingTop: "large", paddingBottom: "large" },
-      settings: { customId: "testimonials-1" }
+      settings: {
+        customId: "testimonials-1",
+        customClass:
+          
+          "[&_h2]:text-3xl sm:[&_h2]:text-4xl lg:[&_h2]:text-5xl [&_h2]:font-bold [&_h2]:tracking-tight"
+      }
     },
 
-    // FEATURES 32 (equipo/valores/ventajas)
+    // FEATURES 32 
     {
       customComponent: "features32",
       id: "features-32",
@@ -150,11 +171,20 @@ export default defineEventHandler(() => ({
           }
         ]
       },
-      style: { paddingTop: "large", paddingBottom: "large", gridMaxWidth: "7xl", columns: 4, itemsPerPage: 4, enableViewAll: true },
+      style: {
+        paddingTop: "large",
+        paddingBottom: "large",
+        horizontalAlignment: "center",
+        textAlignment: "center",
+        gridMaxWidth: "7xl",
+        columns: 4,
+        itemsPerPage: 4,
+        enableViewAll: true
+      },
       settings: { customId: "features-32", customClass: "[&_img]:!rounded-none" }
     },
 
-    // CTA 4 - gris
+    // CTA 4 
     {
       customComponent: "cta4",
       id: "cta-4-gray",
@@ -167,14 +197,16 @@ export default defineEventHandler(() => ({
           { text: { es: "Llamar ahora" }, link: "tel:+34123456789" }
         ]
       },
-      style: { paddingTop: "large", paddingBottom: "large", minHeight: 640 },
+      style: { paddingTop: "large", paddingBottom: "large", minHeight: 400, backgroundColor: "#EBEBEB" },
       settings: {
         customId: "cta-4-gray",
-        customClass: "[&>div.absolute.inset-0]:!bg-[#EBEBEB] [&_img]:!rounded-none"
+        customClass:
+          // Título del CTA con misma jerarquía visual:
+          "[&_h1]:text-3xl sm:[&_h1]:text-4xl lg:[&_h1]:text-5xl [&_h1]:font-bold [&_h1]:tracking-tight"
       }
     },
 
-    // FAQS 1
+    // FAQS 1 
     {
       customComponent: "faqs1",
       id: "faqs-1",
@@ -204,7 +236,14 @@ export default defineEventHandler(() => ({
         bottomSubtitle: { es: "Te respondemos en menos de 24 horas con precio y fecha orientativa." },
         bottomButtonText: { es: "Pedir presupuesto" }
       },
-      style: { paddingTop: "large", paddingBottom: "large", horizontalAlignment: "center", textAlignment: "center", gridMaxWidth: "2xl", headerMaxWidth: "2xl" },
+      style: {
+        paddingTop: "large",
+        paddingBottom: "large",
+        horizontalAlignment: "center",
+        textAlignment: "center",
+        gridMaxWidth: "2xl",
+        headerMaxWidth: "2xl"
+      },
       settings: { customId: "faqs-1", customClass: "[&_img]:!rounded-none" }
     }
   ]

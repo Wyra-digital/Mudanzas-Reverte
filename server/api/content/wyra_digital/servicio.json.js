@@ -1,4 +1,4 @@
-// server/api/content/wyra_digital/servicios.json.js
+
 export default defineEventHandler(() => ({
   seo: {
     title: "Servicios: Portes y mudanzas compartidas, Guardamuebles y Transporte de Motos",
@@ -14,16 +14,14 @@ export default defineEventHandler(() => ({
   },
 
   blocks: [
-    // HERO 6
+    // HERO 6 
     {
       customComponent: "hero6",
       id: "hero-6",
       type: "hero",
       content: {
         eyebrow: { es: "Servicios de mudanza y transporte" },
-        title: {
-          es: "Mudanzas compartidas, guardamuebles en Cádiz y transporte de motos"
-        },
+        title: { es: "Mudanzas compartidas, guardamuebles en Cádiz y transporte de motos" },
         subtitle: {
           es: "Portes y mudanzas económicas entre Madrid y Chiclana (Cádiz). Ahorra con mudanzas colectivas/compartidas, guarda tus muebles con seguridad en Cádiz y envía tu moto a nivel nacional con tarifas ajustadas."
         },
@@ -34,129 +32,153 @@ export default defineEventHandler(() => ({
         image: { src: "https://picsum.photos/800/600", alt: { es: "Servicios de mudanza y transporte en Madrid y Cádiz" } }
       },
       style: { paddingTop: "large", paddingBottom: "large", textAlignment: "left", gridMaxWidth: "6xl" },
-      settings: { customId: "hero-6", customClass: "[&_img]:!rounded-none" }
-    },
-
-    // FEATURES 33 - gris (servicios principales)
-    {
-      customComponent: "features33",
-      id: "features-33-gray",
-      type: "features",
-      content: {
-        eyebrow: { es: "Portes y mudanzas económicas" },
-        title: { es: "Nuestros servicios principales" },
-        subtitle: {
-          es: "Especialistas en mudanzas compartidas económicas y mudanzas colectivas, guardamuebles en Cádiz con tarifas claras y transporte de motos a nivel nacional."
-        },
-        items: [
-          {
-            icon: "mdi:account-group",
-            title: { es: "Mudanzas compartidas (colectivas)" },
-            description: {
-              es: "Portes compartidos en Madrid y rutas Madrid ↔ Chiclana (Cádiz). Ahorra con mudanzas nacionales compartidas: pagas solo por el espacio que usas."
-            },
-            link: "#mudanzas-compartidas",
-            linkText: { es: "Ver detalles" }
-          },
-          {
-            icon: "mdi:warehouse",
-            title: { es: "Guardamuebles en Cádiz" },
-            description: {
-              es: "Guardamuebles en Cádiz y Chiclana: espacios seguros para cortas y largas estancias. Consulta precios y tarifas según volumen y tiempo."
-            },
-            link: "#guardamuebles",
-            linkText: { es: "Tarifas guardamuebles" }
-          },
-          {
-            icon: "mdi:motorbike",
-            title: { es: "Transporte de motos nacional" },
-            description: {
-              es: "Agencia de transportes para motos. Envío de moto a precio ajustado, fletes en moto y traslado seguro a nivel nacional."
-            },
-            link: "#transporte-motos",
-            linkText: { es: "Precio aproximado" }
-          },
-          {
-            icon: "mdi:cash-multiple",
-            title: { es: "Portes baratos Madrid y Cádiz" },
-            description: {
-              es: "Portes y mudanzas económicas para particulares y estudiantes. Presupuestos rápidos, fechas flexibles y opciones low-cost."
-            },
-            link: "/contacto#contact-form-1",
-            linkText: { es: "Solicitar presupuesto" }
-          }
-        ]
-      },
-      style: { paddingTop: "large", paddingBottom: "large", gridMaxWidth: "7xl", columns: 4 },
       settings: {
-        customId: "features-33-gray",
-        customClass: "[&>div.absolute.inset-0]:!bg-[#EBEBEB] [&_img]:!rounded-none"
+        customId: "hero-6",
+        customClass:
+          "[&_p]:pl-4 sm:[&_p]:pl-6 lg:[&_p]:pl-8 xl:[&_p]:pl-12 " +
+          "[&_h1]:pl-4 sm:[&_h1]:pl-6 lg:[&_h1]:pl-8 xl:[&_h1]:pl-12 " +
+          "[&_div.flex]:pl-4 sm:[&_div.flex]:pl-6 lg:[&_div.flex]:pl-8 xl:[&_div.flex]:pl-12 " +
+          "[&_img]:!rounded-none [&_.rounded]:!rounded-none [&_.rounded-md]:!rounded-none [&_.rounded-lg]:!rounded-none [&_.rounded-xl]:!rounded-none [&_.rounded-2xl]:!rounded-none [&_.overflow-hidden]:!overflow-visible"
       }
     },
 
-    // FEATURES 33 - normal (beneficios + keywords long-tail)
+    // FEATURES 33 
     {
       customComponent: "features33",
-      id: "features-33",
+      id: "features-33-ventajas",
       type: "features",
       content: {
-        eyebrow: { es: "Ventajas de elegirnos" },
-        title: { es: "Ahorro real y servicio profesional" },
+        eyebrow: { es: "¿Por qué Mudanzas Reverte?" },
+        title: { es: "Ventajas claras para tu mudanza Madrid ↔ Cádiz" },
         subtitle: {
-          es: "Combinamos fletes compartidos con planificación eficiente para ofrecer portes baratos en Madrid y Cádiz sin renunciar a la calidad."
+          es: "Ruta especializada, ahorro real y trato directo. Te lo ponemos fácil para moverlo todo con seguridad y fechas que se cumplen."
         },
         items: [
           {
-            icon: "mdi:scale-balance",
-            title: { es: "Precios ajustados y transparentes" },
-            description: {
-              es: "Presupuestos de mudanzas claros. Opciones de portes económicos Cádiz y Madrid capital, con mudanzas pequeñas nacionales."
-            },
+            icon: "mdi:cash-check",
+            title: { es: "Ahorro con viaje compartido" },
+            description: { es: "Pagas solo por el espacio que usas. Optimizamos la carga para ajustar el precio sin comprometer la seguridad." },
             link: "/contacto#contact-form-1",
-            linkText: { es: "Pedir precio" }
+            linkText: { es: "Pedir presupuesto" }
           },
           {
             icon: "mdi:map-marker-path",
-            title: { es: "Rutas Madrid ↔ Chiclana (Cádiz)" },
-            description: {
-              es: "Portes Madrid–Chiclana y Chiclana–Madrid. Ideal para mudanzas colectivas y mudanzas compartidas económicas."
-            },
+            title: { es: "Ruta Madrid ↔ Cádiz (incluye Chiclana)" },
+            description: { es: "Nos centramos en una sola ruta para ser más eficientes: tiempos claros, menos imprevistos y mejor tarifa." },
             link: "/sobre",
-            linkText: { es: "Ver rutas" }
+            linkText: { es: "Cómo trabajamos" }
           },
           {
-            icon: "mdi:archive-outline",
-            title: { es: "Embalaje y protección" },
-            description: {
-              es: "Servicio de embalaje para mudanzas disponible: cajas, mantas y protección para muebles. Opcional en tu presupuesto."
-            },
+            icon: "mdi:shield-check",
+            title: { es: "Cuidado y seguridad" },
+            description: { es: "Protegemos tus enseres con materiales adecuados y manipulación profesional. Entrega cuando toca, sin sorpresas." },
             link: "/servicios",
-            linkText: { es: "Cómo embalamos" }
+            linkText: { es: "Ver servicios" }
           },
           {
-            icon: "mdi:account-search",
-            title: { es: "Cerca de ti" },
-            description: {
-              es: "Si buscas compañías de mudanzas cerca de mí en Madrid o Cádiz, somos tu opción: portes y mudanzas nacionales económicas."
-            },
+            icon: "mdi:account-heart",
+            title: { es: "Trato directo y honesto" },
+            description: { es: "Presupuesto realista, comunicación clara y seguimiento. Si podemos ahorrar juntos, te lo decimos." },
             link: "/contacto#contact-form-1",
-            linkText: { es: "Hablar ahora" }
+            linkText: { es: "Contactar" }
           }
         ]
       },
-      style: { paddingTop: "large", paddingBottom: "large", gridMaxWidth: "7xl", columns: 4 },
-      settings: { customId: "features-33", customClass: "[&_img]:!rounded-none" }
+      style: {
+        paddingTop: "large",
+        paddingBottom: "large",
+        horizontalAlignment: "center",
+        textAlignment: "center",
+        gridMaxWidth: "7xl",
+        columns: 4
+      },
+      settings: {
+        customId: "features-33-ventajas",
+        customClass:
+          "[&>div.absolute.inset-0]:!bg-[#EBEBEB] " +
+          "[&_img]:!rounded-none [&_.rounded]:!rounded-none [&_.rounded-md]:!rounded-none [&_.rounded-lg]:!rounded-none [&_.rounded-xl]:!rounded-none [&_.rounded-2xl]:!rounded-none [&_.overflow-hidden]:!overflow-visible"
+      }
     },
 
-    // GALLERY CUSTOM 1 (ejemplos/trabajos)
+      // FEATURES 32 
+      {
+        customComponent: "features32",
+        id: "features-32-servicios",
+        type: "portfolio",
+        content: {
+          eyebrow: { es: "Para cada caso" },
+          title: { es: "Nuestros servicios principales" },
+          subtitle: {
+            es: "Especialistas en mudanzas compartidas económicas, guardamuebles en Chiclana (Cádiz) y transporte de motos en la misma ruta."
+          },
+          viewAllText: { es: "Ver más" },
+          items: [
+            {
+              title: { es: "Mudanzas compartidas (colectivas)" },
+              description: {
+                es: "Portes compartidos en Madrid y rutas Madrid ↔ Chiclana (Cádiz). Ahorra con mudanzas nacionales compartidas: pagas solo por el espacio que usas."
+              },
+              tags: [{ es: "mudanzas compartidas" }, { es: "portes compartidos" }],
+              link: "#mudanzas-compartidas",
+              linkText: { es: "Ver detalles" }
+            },
+            {
+              title: { es: "Guardamuebles en Cádiz" },
+              description: {
+                es: "Guardamuebles en Cádiz y Chiclana: espacios seguros para cortas y largas estancias. Consulta precios y tarifas según volumen y tiempo."
+              },
+              tags: [{ es: "guardamuebles Cádiz" }, { es: "Chiclana" }],
+              link: "#guardamuebles",
+              linkText: { es: "Tarifas guardamuebles" }
+            },
+            {
+              title: { es: "Transporte de motos nacional" },
+              description: {
+                es: "Agencia de transportes para motos. Envío de moto a precio ajustado, fletes y traslado seguro a nivel nacional."
+              },
+              tags: [{ es: "transporte de motos" }],
+              link: "#transporte-motos",
+              linkText: { es: "Precio aproximado" }
+            },
+            {
+              title: { es: "Portes baratos Madrid y Cádiz" },
+              description: {
+                es: "Portes y mudanzas económicas para particulares. Presupuestos rápidos, fechas flexibles y opciones low-cost."
+              },
+              tags: [{ es: "portes baratos" }],
+              link: "/contacto#contact-form-1",
+              linkText: { es: "Solicitar presupuesto" }
+            }
+          ]
+        },
+        style: {
+          paddingTop: "large",
+          paddingBottom: "large",
+          horizontalAlignment: "center",
+          textAlignment: "center",
+          gridMaxWidth: "7xl",
+          columns: 4,
+          itemsPerPage: 4,
+          enableViewAll: true
+        },
+        settings: {
+          customId: "features-32-servicios",
+          customClass:
+           
+            "[&_img]:!rounded-none [&_.rounded]:!rounded-none [&_.rounded-md]:!rounded-none [&_.rounded-lg]:!rounded-none [&_.rounded-xl]:!rounded-none [&_.rounded-2xl]:!rounded-none [&_.overflow-hidden]:!overflow-visible"
+        }
+      },
+
+    // GALLERY CUSTOM 1 
     {
       customComponent: "gallerycustom1",
       id: "gallery-1",
       type: "gallery",
       content: {
+        eyebrow: { es: "Antes y después" },
         title: { es: "Trabajos recientes" },
         subtitle: {
-          es: "Mudanzas compartidas, traslados de estudiantes, portes económicos y transporte de motos entre Madrid y Cádiz."
+          es: "Mudanzas compartidas, portes económicos y transporte de motos en la ruta Madrid ↔ Cádiz."
         },
         images: [
           { src: "https://picsum.photos/900/900?random=11", alt: { es: "Mudanza compartida Madrid" } },
@@ -171,11 +193,24 @@ export default defineEventHandler(() => ({
           { src: "https://picsum.photos/900/900?random=20", alt: { es: "Portes compartidos Madrid" } }
         ]
       },
-      style: { paddingTop: "large", paddingBottom: "large", gridMaxWidth: "7xl", headerMaxWidth: "2xl" },
-      settings: { customId: "gallery-1", customClass: "[&_img]:!rounded-none" }
+      style: {
+        paddingTop: "large",
+        paddingBottom: "large",
+        horizontalAlignment: "center",
+        textAlignment: "center",
+        gridMaxWidth: "7xl",
+        headerMaxWidth: "2xl"
+      },
+      settings: {
+        customId: "gallery-1",
+        customClass:
+          
+          "[&_h2]:text-3xl sm:[&_h2]:text-4xl lg:[&_h2]:text-5xl [&_h2]:font-bold [&_h2]:tracking-tight " +
+          "[&_img]:!rounded-none"
+      }
     },
 
-    // CTA 4 - gris
+    // CTA 4 
     {
       customComponent: "cta4",
       id: "cta-4-gray",
@@ -190,14 +225,15 @@ export default defineEventHandler(() => ({
           { text: { es: "Llamar ahora" }, link: "tel:+34123456789" }
         ]
       },
-      style: { paddingTop: "large", paddingBottom: "large", minHeight: 640 },
+      style: { paddingTop: "large", paddingBottom: "large", minHeight: 400, backgroundColor: "#EBEBEB" },
       settings: {
         customId: "cta-4-gray",
-        customClass: "[&>div.absolute.inset-0]:!bg-[#EBEBEB] [&_img]:!rounded-none"
+        customClass:
+          "[&_h1]:text-3xl sm:[&_h1]:text-4xl lg:[&_h1]:text-5xl [&_h1]:font-bold [&_h1]:tracking-tight"
       }
     },
 
-    // FAQS 1
+    // FAQS 1 
     {
       customComponent: "faqs1",
       id: "faqs-1",

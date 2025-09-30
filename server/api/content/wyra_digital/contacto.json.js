@@ -42,11 +42,14 @@ export default defineEventHandler(() => ({
       settings: {
         customId: "hero-6",
         customClass:
+          "[&_p]:pl-4 sm:[&_p]:pl-6 lg:[&_p]:pl-8 xl:[&_p]:pl-12 " +
+          "[&_h1]:pl-4 sm:[&_h1]:pl-6 lg:[&_h1]:pl-8 xl:[&_h1]:pl-12 " +
+          "[&_div.flex]:pl-4 sm:[&_div.flex]:pl-6 lg:[&_div.flex]:pl-8 xl:[&_div.flex]:pl-12 " +
           "[&_img]:!rounded-none [&_.rounded]:!rounded-none [&_.rounded-md]:!rounded-none [&_.rounded-lg]:!rounded-none [&_.rounded-xl]:!rounded-none [&_.rounded-2xl]:!rounded-none [&_.overflow-hidden]:!overflow-visible"
       }
     },
 
-    // CONTACT  1
+    // CONTACT 1
     {
       customComponent: "contact1",
       id: "contact-form-1",
@@ -80,8 +83,8 @@ export default defineEventHandler(() => ({
         successText: { es: "¡Gracias! Te contactamos en menos de 24h." }
       },
       style: {
-        paddingTop: "large",
-        paddingBottom: "large",
+        paddingTop: "xlarge",
+        paddingBottom: "xlarge",
         horizontalAlignment: "center",
         textAlignment: "center",
         headerMaxWidth: "md",
@@ -93,4 +96,4 @@ export default defineEventHandler(() => ({
       }
     }
   ]
-}));
+}))

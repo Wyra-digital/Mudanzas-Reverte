@@ -15,10 +15,18 @@
     <div class="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8">
       <!-- encabezado -->
       <div :class="['mx-auto space-y-2 text-center', headerMaxWidthClass]">
-        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">
+        <!-- tagline -->
+        <p v-if="block.content?.eyebrow" class="text-sm font-medium text-muted-foreground">
+          {{ t(block.content.eyebrow) }}
+        </p>
+
+        <!-- título -->
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight">
           {{ t(block.content?.title) || 'Image Gallery' }}
         </h2>
-        <p v-if="block.content?.subtitle" class="text-sm sm:text-base text-muted-foreground">
+
+        <!-- subtítulo -->
+        <p v-if="block.content?.subtitle" class="text-base sm:text-lg text-muted-foreground">
           {{ t(block.content.subtitle) }}
         </p>
       </div>
@@ -35,7 +43,11 @@
 
           <!-- 4 pequeñas derecha (2x2) -->
           <div class="sm:col-span-2 grid grid-cols-2 gap-4">
-            <div v-for="(img, i) in tiles.slice(1, 5)" :key="'top-right-' + i" class="aspect-square w-full overflow-hidden border border-border bg-muted">
+            <div
+              v-for="(img, i) in tiles.slice(1, 5)"
+              :key="'top-right-' + i"
+              class="aspect-square w-full overflow-hidden border border-border bg-muted"
+            >
               <img :src="img.src" :alt="img.alt" class="w-full h-full object-cover !rounded-none select-none" />
             </div>
           </div>
@@ -45,7 +57,11 @@
         <div class="mt-4 grid grid-cols-1 sm:grid-cols-4 gap-4">
           <!-- 4 pequeñas izquierda (2x2) -->
           <div class="sm:col-span-2 grid grid-cols-2 gap-4">
-            <div v-for="(img, i) in tiles.slice(5, 9)" :key="'bottom-left-' + i" class="aspect-square w-full overflow-hidden border border-border bg-muted">
+            <div
+              v-for="(img, i) in tiles.slice(5, 9)"
+              :key="'bottom-left-' + i"
+              class="aspect-square w-full overflow-hidden border border-border bg-muted"
+            >
               <img :src="img.src" :alt="img.alt" class="w-full h-full object-cover !rounded-none select-none" />
             </div>
           </div>
