@@ -15,48 +15,46 @@
                 headerMaxWidthClass,
                 getAlignmentClasses(block.style?.horizontalAlignment, block.style?.textAlignment)
             ]">
-                <!-- tagline -->
                 <p v-if="block.content?.eyebrow" class="text-sm font-medium text-muted-foreground">
                     {{ getLocalizedContent(block.content.eyebrow) }}
                 </p>
 
-                <!-- titulo -->
                 <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground">
                     {{ getLocalizedContent(block.content?.title) }}
                 </h2>
 
-                <!-- descripcion -->
                 <p v-if="block.content?.subtitle" class="text-base sm:text-lg text-muted-foreground">
                     {{ getLocalizedContent(block.content.subtitle) }}
                 </p>
             </div>
 
-            <!-- grid tarjetas rectas -->
+            <!-- grid tarjetas -->
             <div :class="gridWrapperClass" class="mt-8">
                 <div :class="gridColsClass" class="gap-6">
                     <article v-for="(card, idx) in block.content?.items || []" :key="idx"
-                        class="rounded-none border border-border bg-card text-card-foreground p-6 shadow-sm">
-                        <!-- icono -->
-                        <div class="mb-4">
-                            <Icon v-if="card.icon" :icon="card.icon" class="w-6 h-6" />
+                        class="flex flex-col justify-between rounded-none border border-border bg-card text-card-foreground p-6 shadow-sm">
+                        <div>
+                           <!-- icono -->
+                            <div class="mb-6">
+                            <Icon v-if="card.icon" :name="card.icon" class="w-12 h-12 text-primary" />
+                            </div>
+                            <!-- titulo tarjeta -->
+                            <h3 class="text-xl font-semibold tracking-tight">
+                                {{ getLocalizedContent(card.title) }}
+                            </h3>
+
+                            <!-- texto tarjeta -->
+                            <p class="mt-2 text-sm text-muted-foreground">
+                                {{ getLocalizedContent(card.description) }}
+                            </p>
                         </div>
 
-                        <!-- titulo tarjeta -->
-                        <h3 class="text-xl font-semibold tracking-tight">
-                            {{ getLocalizedContent(card.title) }}
-                        </h3>
-
-                        <!-- texto tarjeta -->
-                        <p class="mt-2 text-sm text-muted-foreground">
-                            {{ getLocalizedContent(card.description) }}
-                        </p>
-
                         <!-- boton tipo enlace -->
-                        <div class="mt-6">
+                        <div class="mt-6 self-start">
                             <Button as-child variant="link" class="px-0 h-auto font-medium">
                                 <NuxtLink :to="card.link || '#'">
                                     {{ getLocalizedContent(card.linkText) || defaultLinkText }}
-                                    <Icon icon="mdi:chevron-right" class="w-4 h-4 inline-block align-middle ml-1" />
+                                    <Icon name="mdi:chevron-right" class="w-4 h-4 inline-block align-middle ml-1" />
                                 </NuxtLink>
                             </Button>
                         </div>
@@ -69,7 +67,6 @@
 
 <script setup>
 import { Button } from '~/components/ui/button'
-import { Icon } from '@iconify/vue'
 import { computed } from 'vue'
 
 const props = defineProps({
@@ -135,7 +132,6 @@ const gridWrapperClass = computed(() => {
 </script>
 
 <style scoped>
-/* animaciones suaves */
 .transition-all {
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
