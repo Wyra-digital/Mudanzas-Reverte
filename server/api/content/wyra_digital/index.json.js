@@ -21,9 +21,7 @@ export default defineEventHandler(() => ({
   type: "hero",
   content: {
     eyebrow: { es: "Cádiz ↔ Madrid (incluye Chiclana)" },
-    title: {
-      es: "Mudanzas compartidas para pagar menos"
-    },
+    title: { es: "Mudanzas compartidas para pagar menos" },
     subtitle: {
       es: "Hacemos lo que mejor se nos da: mudanzas entre Madrid y Cádiz, sin vueltas. Viajes compartidos, precio honesto y trato de tú a tú. Guardamuebles en Cádiz y transporte de motos en la misma ruta."
     },
@@ -37,7 +35,9 @@ export default defineEventHandler(() => ({
     paddingTop: "large",
     paddingBottom: "large",
     textAlignment: "left",
-    gridMaxWidth: "6xl"
+    gridMaxWidth: "6xl",
+    fullHeight: false,   // ← desactiva pantalla completa
+    minHeight: 620       // ← altura mínima 
   },
   settings: {
     customId: "hero-6",
@@ -48,6 +48,7 @@ export default defineEventHandler(() => ({
       "[&_img]:!rounded-none [&_.rounded]:!rounded-none [&_.rounded-md]:!rounded-none [&_.rounded-lg]:!rounded-none [&_.rounded-xl]:!rounded-none [&_.rounded-2xl]:!rounded-none [&_.overflow-hidden]:!overflow-visible"
   }
 },
+
 
 // FEATURES 33 
 {

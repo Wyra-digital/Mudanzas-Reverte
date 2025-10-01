@@ -2,31 +2,45 @@
   <section
     :id="block.settings?.customId"
     :class="[
-      'relative',
-      block.settings?.customClass || '',
-      paddingClasses,
-      '!pt-0 !pb-0 h-[calc(100svh-64px)]',
-      'mb-[-57px]'
+      'relative overflow-hidden isolate', // evita colapsos de margen
+      '!pt-0 !pb-0 !mt-0',
+      block.settings?.customClass || ''
     ]"
-    :style="block.settings?.customStyle"
+    :style="sectionStyle"
   >
-    <!-- 👇 grid con menos separación entre texto e imagen -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 h-full gap-y-0 gap-x-4 sm:gap-x-6 lg:gap-x-8">
-      <!-- Columna texto -->
-      <div class="lg:col-span-6 flex items-center">
-        <!-- padding para desplazar el texto un poco -->
-        <div class="w-full">
-          <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div :class="['space-y-5', textAlignClass, headerMaxWidthClass, leftPaddingClasses]">
+    <!-- IMAGEN FULL-BLEED pegada arriba y derecha -->
+    <div
+      class="pointer-events-none absolute inset-y-0 right-0 left-0 lg:left-1/2"
+      aria-hidden="true"
+    >
+      <img
+        :src="imageSrc"
+        :alt="t(block.content?.image?.alt) || 'Hero image'"
+        class="w-full h-full object-cover object-center !rounded-none"
+        loading="lazy"
+      />
+    </div>
+
+    <!-- CONTENIDO: alineado al container, sin solaparse con la imagen -->
+    <div class="relative container mx-auto px-4 sm:px-6 lg:px-8 h-full min-h-[inherit]">
+      <div class="grid grid-cols-1 lg:grid-cols-12 h-full min-h-[inherit] items-stretch lg:gap-x-8">
+        
+        <!-- Columna texto (izquierda), centrado vertical -->
+        <div class="lg:col-span-6 flex flex-col justify-center min-h-[inherit]">
+          <div class="w-full py-8 sm:py-12 lg:py-16">
+            <div :class="['space-y-5', textAlignClass, headerMaxWidthClass]">
               <p v-if="block.content?.eyebrow" class="text-sm font-medium text-muted-foreground">
                 {{ t(block.content.eyebrow) }}
               </p>
+
               <h1 v-if="block.content?.title" class="text-4xl font-bold tracking-tight sm:text-5xl">
                 {{ t(block.content.title) }}
               </h1>
+
               <p v-if="block.content?.subtitle" class="text-base text-muted-foreground max-w-prose">
                 {{ t(block.content.subtitle) }}
               </p>
+
               <div class="flex flex-wrap gap-3">
                 <template v-for="(btn, i) in buttons" :key="i">
                   <component
@@ -45,22 +59,15 @@
             </div>
           </div>
         </div>
-      </div>
 
-      <!-- Columna imagen -->
-      <div class="lg:col-span-6 h-full">
-        <div class="relative w-full h-full overflow-hidden">
-          <img
-            :src="imageSrc"
-            :alt="t(block.content?.image?.alt) || 'Hero image'"
-            class="absolute inset-0 h-full w-full object-cover object-center"
-            loading="lazy"
-          />
-        </div>
+        <!-- Columna “vacía” para reservar la mitad derecha en desktop -->
+        <div class="hidden lg:block lg:col-span-6"></div>
       </div>
     </div>
   </section>
 </template>
+
+
 
 <script setup lang="ts">
 import { computed } from 'vue'
@@ -69,22 +76,14 @@ import { Button } from '~/components/ui/button'
 
 type Localized = string | Record<string, string>
 type ButtonItem = { text?: Localized; link?: string; style?: 'primary' | 'secondary' }
-
 type BlockStyle = {
   paddingTop?: 'none' | 'small' | 'medium' | 'large'
   paddingBottom?: 'none' | 'small' | 'medium' | 'large'
   textAlignment?: 'left' | 'center' | 'right'
   gridMaxWidth?: '3xl' | '4xl' | '5xl' | '6xl' | '7xl'
-  /** nuevo: padding común controlado por json (alias soportado) */
-  paddingLeft?: 'none' | 'small' | 'medium' | 'large'
-  paddingleft?: 'none' | 'small' | 'medium' | 'large'
-  /** overrides opcionales por elemento */
-  eyebrowClass?: string
-  titleClass?: string
-  subtitleClass?: string
-  buttonsClass?: string
+  fullHeight?: boolean
+  minHeight?: number
 }
-
 type Block = {
   content?: {
     eyebrow?: Localized
@@ -94,7 +93,7 @@ type Block = {
     image?: { src?: string; alt?: Localized }
   }
   style?: BlockStyle
-  settings?: { customId?: string; customClass?: string; customStyle?: string }
+  settings?: { customId?: string; customClass?: string; customStyle?: string | Record<string, any> }
 }
 
 const props = defineProps<{ block: Block; lang?: string }>()
@@ -102,30 +101,26 @@ const lang = computed(() => props.lang || 'es')
 const defaultBtnText = 'Button'
 const t = (v?: Localized): string => (typeof v === 'string' ? v : (v?.[lang.value] || v?.es || v?.en || ''))
 
-const padTop = { none: 'pt-0', small: 'pt-8', medium: 'pt-12', large: 'pt-16' } as const
-const padBottom = { none: 'pb-0', small: 'pb-8', medium: 'pb-12', large: 'pb-16' } as const
 const maxW = { '3xl': 'max-w-3xl', '4xl': 'max-w-4xl', '5xl': 'max-w-5xl', '6xl': 'max-w-6xl', '7xl': 'max-w-7xl' } as const
 
-const paddingClasses = computed(() => `${padTop[props.block?.style?.paddingTop || 'large']} ${padBottom[props.block?.style?.paddingBottom || 'large']}`)
 const textAlignClass = computed(() => {
   const tAlign = props.block?.style?.textAlignment || 'left'
   return tAlign === 'center' ? 'text-center' : tAlign === 'right' ? 'text-right' : 'text-left'
 })
 const headerMaxWidthClass = computed(() => `mx-auto ${maxW[props.block?.style?.gridMaxWidth || '6xl']}`)
-
 const buttons = computed<ButtonItem[]>(() => props.block?.content?.buttons || [])
-const imageSrc = computed(() => props.block?.content?.image?.src || 'https://picsum.photos/800/600')
+const imageSrc = computed(() => props.block?.content?.image?.src || 'https://picsum.photos/1600/900')
 const isExternal = (url?: string) => !!url && /^(https?:)?\/\//i.test(url)
 
-
-const padLeft = {
-  none: '',
-  small: 'pl-4 sm:pl-6',
-  medium: 'pl-6 sm:pl-8',
-  large: 'pl-4 sm:pl-6 lg:pl-8 xl:pl-12'
-} as const
-const leftPaddingClasses = computed(() => {
-  const key = (props.block?.style?.paddingLeft || props.block?.style?.paddingleft || 'none') as keyof typeof padLeft
-  return padLeft[key]
+// Altura del hero (sin padding vertical del section)
+const sectionMinHeight = computed(() => `${props.block?.style?.minHeight || 520}px`)
+const sectionStyle = computed(() => {
+  const base =
+    typeof props.block?.settings?.customStyle === 'object'
+      ? (props.block?.settings?.customStyle as Record<string, any>)
+      : {}
+  return props.block?.style?.fullHeight
+    ? { ...base, height: 'calc(100svh - 64px)' } // ocupa viewport si quieres
+    : { ...base, minHeight: sectionMinHeight.value }
 })
 </script>

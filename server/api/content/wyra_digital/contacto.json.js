@@ -28,16 +28,15 @@ export default defineEventHandler(() => ({
           { text: { es: "Pedir presupuesto" }, link: "#contact-form-1", style: "primary" },
           { text: { es: "Volver al inicio" }, link: "/", style: "secondary" }
         ],
-        image: {
-          src: "https://picsum.photos/800/600",
-          alt: { es: "Contacto Mudanzas Reverte" }
-        }
+        image: { src: "https://picsum.photos/800/600", alt: { es: "Camión de mudanzas Cádiz Madrid" } }
       },
       style: {
         paddingTop: "large",
         paddingBottom: "large",
         textAlignment: "left",
-        gridMaxWidth: "6xl"
+        gridMaxWidth: "6xl",
+        fullHeight: false,   // ← desactiva pantalla completa
+        minHeight: 620       // ← altura mínima 
       },
       settings: {
         customId: "hero-6",
@@ -48,7 +47,6 @@ export default defineEventHandler(() => ({
           "[&_img]:!rounded-none [&_.rounded]:!rounded-none [&_.rounded-md]:!rounded-none [&_.rounded-lg]:!rounded-none [&_.rounded-xl]:!rounded-none [&_.rounded-2xl]:!rounded-none [&_.overflow-hidden]:!overflow-visible"
       }
     },
-
     // CONTACT 1
     {
       customComponent: "contact1",
