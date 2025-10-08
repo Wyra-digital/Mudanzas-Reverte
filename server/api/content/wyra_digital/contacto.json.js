@@ -28,14 +28,14 @@ export default defineEventHandler(() => ({
           { text: { es: "Pedir presupuesto" }, link: "#contact-form-1", style: "primary" },
           { text: { es: "Volver al inicio" }, link: "/", style: "secondary" }
         ],
-        image: { src: "https://picsum.photos/800/600", alt: { es: "Camión de mudanzas Cádiz Madrid" } }
+        image: { src: "https://ik.imagekit.io/unfiniti/mudanzas-reverte/una-mujer-joven-y-hermosa-hace-sus-notas-y-planes-en-su-nuevo-apartamento-plano-mujer-joven-empacando-una-caja-de-carton-concepto-de-casa-movil.jpg?w-1024&h-1024", alt: { es: "Camión de mudanzas Cádiz Madrid" } }
       },
       style: {
         paddingTop: "large",
         paddingBottom: "large",
         textAlignment: "left",
         gridMaxWidth: "6xl",
-        fullHeight: false,   // ← desactiva pantalla completa
+        fullHeight: true,   // ← desactiva pantalla completa
         minHeight: 620       // ← altura mínima 
       },
       settings: {

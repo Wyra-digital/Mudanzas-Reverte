@@ -26,7 +26,7 @@
 
       <!-- Formulario -->
       <div class="mt-10 mx-auto max-w-md sm:max-w-lg">
-        <Form :form="form" @submit="onSubmit" class="space-y-6">
+        <form @submit.prevent="onSubmit" class="space-y-6">
           <!-- Name -->
           <FormField v-slot="{ componentField }" name="name">
             <FormItem>
@@ -91,16 +91,39 @@
             </Button>
           </div>
 
-          <!-- Estados -->
-          <p v-if="submitOk" class="text-center text-sm text-green-600">
-            {{ t(block.content?.successText) || 'Message sent successfully.' }}
-          </p>
+          <!-- Error -->
           <p v-if="submitError" class="text-center text-sm text-red-600">
             {{ submitError }}
           </p>
-        </Form>
+        </form>
       </div>
     </div>
+
+    <!-- Dialog de éxito -->
+    <Dialog v-model:open="showSuccessDialog">
+      <DialogContent class="sm:max-w-md">
+        <DialogHeader>
+          <DialogTitle class="flex items-center gap-2 text-xl">
+            <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+            ¡Mensaje enviado!
+          </DialogTitle>
+          <DialogDescription class="pt-3">
+            Gracias por contactarnos. Hemos recibido tu mensaje correctamente y nos pondremos en contacto contigo lo antes posible.
+          </DialogDescription>
+        </DialogHeader>
+        <DialogFooter class="sm:justify-center">
+          <Button
+            type="button"
+            @click="showSuccessDialog = false"
+            class="rounded-none"
+          >
+            Cerrar
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   </section>
 </template>
 
@@ -110,12 +133,17 @@ import { NuxtLink } from '#components'
 import { z } from 'zod'
 import { useForm } from 'vee-validate'
 import { toTypedSchema } from '@vee-validate/zod'
+import { useContactStore } from '~/stores/contact'
 
 // shadcn-vue UI
 import { Form, FormField, FormItem, FormLabel, FormMessage, FormControl } from '~/components/ui/form'
 import { Input } from '~/components/ui/input'
 import { Checkbox } from '~/components/ui/checkbox'
 import { Button } from '~/components/ui/button'
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '~/components/ui/dialog'
+
+// Store
+const contactStore = useContactStore()
 
 // Props
 type Localized = string | Record<string, string>
@@ -145,20 +173,50 @@ const form = useForm({
   initialValues: { name: '', email: '', message: '', terms: false }
 })
 
-const isSubmitting = computed(() => form.isSubmitting.value)
-const submitOk = ref(false)
+const isSubmitting = ref(false)
+const showSuccessDialog = ref(false)
 const submitError = ref('')
 
 // Submit
-const onSubmit = form.handleSubmit(async (values) => {
-  submitOk.value = false
-  submitError.value = ''
-  try {
-    await new Promise((r) => setTimeout(r, 800))
-    submitOk.value = true
-    form.resetForm()
-  } catch (e: any) {
-    submitError.value = e?.message || 'Algo salió mal.'
+const onSubmit = async () => {
+  // Validar el formulario primero
+  const validation = await form.validate()
+  
+  if (!validation.valid) {
+    console.log('❌ Formulario inválido:', validation.errors)
+    return
   }
-})
+  
+  isSubmitting.value = true
+  submitError.value = ''
+  
+  const values = form.values
+  console.log('🚀 Enviando formulario con valores:', values)
+  
+  try {
+    const response = await $fetch('/api/content/contacto', {
+      method: 'POST',
+      body: {
+        name: values.name,
+        email: values.email,
+        message: values.message,
+        terms: values.terms
+      }
+    })
+    
+    console.log('✅ Respuesta del servidor:', response)
+    
+    if (response.success) {
+      // Mostrar dialog de éxito
+      showSuccessDialog.value = true
+      // Resetear formulario
+      form.resetForm()
+    }
+  } catch (e: any) {
+    console.error('❌ Error al enviar:', e)
+    submitError.value = e?.data?.statusMessage || 'Error al enviar el mensaje. Por favor, inténtalo de nuevo.'
+  } finally {
+    isSubmitting.value = false
+  }
+}
 </script>

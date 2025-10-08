@@ -42,46 +42,50 @@
         <!-- Columna derecha: timeline -->
         <div>
           <ol class="relative">
-            <!-- línea vertical -->
+            <!-- Línea vertical solo en desktop -->
             <span
-              class="pointer-events-none absolute left-6 top-0 bottom-0 hidden sm:block w-px bg-border"
+              class="pointer-events-none absolute left-8 top-0 bottom-0 hidden sm:block w-px bg-border"
               aria-hidden="true"
             ></span>
 
-            <li v-for="(item, idx) in items" :key="idx" class="relative sm:pl-16 py-5">
-              <!-- punto/logo -->
-              <div
-                class="absolute left-0 sm:left-0 top-5 sm:top-1.5 flex items-center justify-center"
-              >
+            <!-- Items -->
+            <li v-for="(item, idx) in items" :key="idx" class="relative py-5 sm:py-6">
+              <!-- Contenedor responsive -->
+              <div class="flex items-start gap-4 sm:block sm:pl-20">
+                <!-- Icono / círculo -->
                 <div
-                  class="h-12 w-12 rounded-full bg-card border border-border overflow-hidden flex items-center justify-center"
+                  class="flex-shrink-0 h-16 w-16 rounded-full bg-card border border-border overflow-hidden
+                         flex items-center justify-center
+                         sm:absolute sm:left-0 sm:top-0"
                 >
                   <img
                     v-if="item.logo?.src"
                     :src="item.logo.src"
                     :alt="t(item.logo.alt)"
-                    class="h-8 w-8 object-contain"
+                    class="object-contain"
+                    style="width:40px;height:40px"
                     loading="lazy"
                   />
                   <Icon
                     v-else-if="item.icon"
                     :name="item.icon"
-                    class="w-8 h-8 text-primary"
+                    size="48"
+                    class="text-primary"
                     aria-hidden="true"
                   />
-                  <span
-                    v-else
-                    class="h-2 w-2 rounded-full bg-foreground"
-                    aria-hidden="true"
-                  ></span>
+                  <span v-else class="h-3 w-3 rounded-full bg-foreground" aria-hidden="true"></span>
                 </div>
-              </div>
 
-              <div class="sm:ml-16">
-                <h3 class="text-base font-semibold">{{ t(item.title) }}</h3>
-                <p v-if="item.description" class="mt-1 text-sm text-muted-foreground">
-                  {{ t(item.description) }}
-                </p>
+                <!-- Texto -->
+                <div class="sm:ml-24"> <!-- 👈 mayor separación en PC -->
+                  <h3 class="text-base font-semibold">{{ t(item.title) }}</h3>
+                  <p
+                    v-if="item.description"
+                    class="mt-1 text-sm text-muted-foreground leading-relaxed"
+                  >
+                    {{ t(item.description) }}
+                  </p>
+                </div>
               </div>
             </li>
           </ol>

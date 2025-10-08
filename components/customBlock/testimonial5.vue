@@ -15,14 +15,14 @@
     <div class="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8">
       <!-- encabezado -->
       <div class="mx-auto max-w-2xl text-center space-y-2">
-        <!-- tagline -->
         <p v-if="block.content?.eyebrow" class="text-sm font-medium text-muted-foreground">
           {{ t(block.content.eyebrow) }}
         </p>
-        <!-- título con mismo tamaño que el resto -->
+
         <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight">
           {{ t(block.content?.title) || 'Customer testimonials' }}
         </h2>
+
         <p v-if="block.content?.subtitle" class="text-base sm:text-lg text-muted-foreground">
           {{ t(block.content.subtitle) }}
         </p>
@@ -33,14 +33,10 @@
         <article
           v-for="(item, i) in items"
           :key="i"
-          :class="[
-            // h-full + flex para igualar altura y anclar el bloque de persona abajo
-            'h-full border border-border bg-card text-card-foreground p-6 rounded-none flex flex-col',
-            staggerClass(i)
-          ]"
+          class="h-full border border-border bg-card text-card-foreground p-6 rounded-none flex flex-col"
         >
           <!-- rating -->
-          <div class="flex items-center gap-1 text-foreground">
+          <div class="flex items-center gap-1 text-amber-500">
             <Icon
               v-for="n in 5"
               :key="n"
@@ -49,12 +45,12 @@
             />
           </div>
 
-          <!-- quote (flex-1 para ocupar el alto disponible y empujar el footer) -->
+          <!-- quote -->
           <p class="mt-4 text-sm leading-relaxed flex-1">
             “{{ t(item.quote) || 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique. Duis cursus, mi quis viverra ornare.' }}”
           </p>
 
-          <!-- persona (footer fijo abajo) -->
+          <!-- persona -->
           <div class="mt-6 flex items-center gap-4">
             <div class="w-10 h-10 rounded-full bg-muted border border-border flex items-center justify-center shrink-0">
               <Icon name="mdi:account" class="w-5 h-5 text-muted-foreground" />
@@ -102,17 +98,4 @@ const paddingClasses = computed(() => {
   const mapB = { none: 'pb-0', small: 'pb-8', medium: 'pb-12', large: 'pb-16', xlarge: 'pb-24' }
   return `${map[pt] || 'pt-16'} ${mapB[pb] || 'pb-16'}`
 })
-
-/* stagger alterno para mantener el efecto “descuadre” */
-const staggerClass = (i) => {
-  const cls = [
-    'md:translate-y-0',
-    'md:translate-y-6',
-    'md:translate-y-0',
-    'md:-translate-y-6',
-    'md:translate-y-0',
-    'md:-translate-y-6'
-  ]
-  return cls[i % cls.length]
-}
 </script>

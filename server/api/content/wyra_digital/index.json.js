@@ -14,7 +14,8 @@ export default defineEventHandler(() => ({
   },
 
   blocks: [
-// HERO 6
+
+    // HERO 6
 {
   customComponent: "hero6",
   id: "hero-6",
@@ -29,25 +30,31 @@ export default defineEventHandler(() => ({
       { text: { es: "Pedir presupuesto" }, link: "/contacto#contact-form-1", style: "primary" },
       { text: { es: "Ver servicios" }, link: "/servicios", style: "secondary" }
     ],
-    image: { src: "https://picsum.photos/800/600", alt: { es: "Camión de mudanzas Cádiz Madrid" } }
+    image: {
+      src: "https://ik.imagekit.io/unfiniti/mudanzas-reverte/WhatsApp%20Image%202025-09-11%20at%2011.40.40.jpeg?w-1024&h-1024",
+      alt: { es: "Camión de mudanzas Cádiz Madrid" }
+    }
   },
   style: {
     paddingTop: "large",
     paddingBottom: "large",
     textAlignment: "left",
     gridMaxWidth: "6xl",
-    fullHeight: false,   // ← desactiva pantalla completa
-    minHeight: 620       // ← altura mínima 
+    fullHeight: true,
+    minHeight: 620
   },
   settings: {
     customId: "hero-6",
     customClass:
-      "[&_p]:pl-4 sm:[&_p]:pl-6 lg:[&_p]:pl-8 xl:[&_p]:pl-12 " +
-      "[&_h1]:pl-4 sm:[&_h1]:pl-6 lg:[&_h1]:pl-8 xl:[&_h1]:pl-12 " +
-      "[&_div.flex]:pl-4 sm:[&_div.flex]:pl-6 lg:[&_div.flex]:pl-8 xl:[&_div.flex]:pl-12 " +
-      "[&_img]:!rounded-none [&_.rounded]:!rounded-none [&_.rounded-md]:!rounded-none [&_.rounded-lg]:!rounded-none [&_.rounded-xl]:!rounded-none [&_.rounded-2xl]:!rounded-none [&_.overflow-hidden]:!overflow-visible"
+      
+      "[&_p]:!pl-0 [&_h1]:!pl-0 [&_div.flex]:!pl-0 " +
+      // Mantenemos las reglas para redondeos y overflow
+      "[&_img]:!rounded-none [&_.rounded]:!rounded-none [&_.rounded-md]:!rounded-none " +
+      "[&_.rounded-lg]:!rounded-none [&_.rounded-xl]:!rounded-none [&_.rounded-2xl]:!rounded-none " +
+      "[&_.overflow-hidden]:!overflow-visible"
   }
 },
+
 
 
 // FEATURES 33 
@@ -166,54 +173,70 @@ export default defineEventHandler(() => ({
 },
 
 
- // FEATURES 32 
+// FEATURES 32 (actualizado)
 {
   customComponent: "features32",
   id: "portfolio",
   type: "portfolio",
   content: {
     eyebrow: { es: "Para cada caso" },
-    title: { es: "Soluciones de mudanza Madrid  Cádiz a tu medida" },
+    title: { es: "Nuestros servicios principales" },
     subtitle: {
-      es: "Nos centramos en una sola ruta para darte el mejor servicio: mudanzas compartidas entre Madrid y Cádiz (incluye Chiclana). Desde cargas pequeñas hasta transporte de motos, con guardamuebles seguro en Chiclana (Cádiz)."
+      es: "Especialistas en mudanzas compartidas económicas, guardamuebles en Chiclana (Cádiz) y transporte de motos en la misma ruta."
     },
     viewAllText: { es: "Ver más" },
     items: [
       {
-        title: { es: "Mudanzas compartidas Madrid  Cádiz" },
+        title: { es: "Mudanzas compartidas (colectivas)" },
         description: {
-          es: "Comparte espacio con otros clientes y paga solo por lo que ocupas. La forma más económica y práctica de hacer tu mudanza nacional en esta ruta."
+          es: "Portes compartidos en Madrid y rutas Madrid ↔ Chiclana (Cádiz). Ahorra con mudanzas nacionales compartidas: pagas solo por el espacio que usas."
         },
-        tags: [{ es: "mudanzas compartidas" }, { es: "mudanzas económicas" }],
-        link: "/servicios",
-        linkText: { es: "Detalles" }
+        tags: [{ es: "mudanzas compartidas" }, { es: "portes compartidos" }],
+        link: "#mudanzas-compartidas",
+        linkText: { es: "Ver detalles" },
+        image: {
+          src: "https://ik.imagekit.io/unfiniti/mudanzas-reverte/WhatsApp%20Image%202025-09-12%20at%2010.42.19.jpeg?w-1024&h-1024",
+          alt: { es: "Mudanzas compartidas Madrid Cádiz" }
+        }
       },
       {
-        title: { es: "Mudanzas pequeñas nacionales" },
+        title: { es: "Guardamuebles en Cádiz" },
         description: {
-          es: "Si necesitas mover pocos muebles o un piso pequeño, optimizamos la carga en el trayecto Madrid–Cádiz para que sea rápido, seguro y sin costes innecesarios."
+          es: "Guardamuebles en Cádiz y Chiclana: espacios seguros para cortas y largas estancias. Consulta precios y tarifas según volumen y tiempo."
         },
-        tags: [{ es: "mudanzas pequeñas" }, { es: "mudanzas nacionales" }],
-        link: "/servicios",
-        linkText: { es: "Detalles" }
+        tags: [{ es: "guardamuebles Cádiz" }, { es: "Chiclana" }],
+        link: "#guardamuebles",
+        linkText: { es: "Tarifas guardamuebles" },
+        image: {
+          src: "https://ik.imagekit.io/unfiniti/mudanzas-reverte/Captura%20de%20pantalla%202025-10-08%20090101.png?w-1024&h-1024",
+          alt: { es: "Guardamuebles en Chiclana" }
+        }
       },
       {
-        title: { es: "Guardamuebles en Chiclana (Cádiz)" },
+        title: { es: "Transporte de motos nacional" },
         description: {
-          es: "Espacios vigilados y flexibles para guardar tus pertenencias el tiempo que necesites. Tarifas claras y ajustadas a tu volumen."
+          es: "Agencia de transportes para motos. Envío de moto a precio ajustado, fletes y traslado seguro a nivel nacional."
         },
-        tags: [{ es: "guardamuebles Chiclana" }, { es: "guardamuebles Cádiz" }],
-        link: "/servicios",
-        linkText: { es: "Tarifas" }
+        tags: [{ es: "transporte de motos" }],
+        link: "#transporte-motos",
+        linkText: { es: "Precio aproximado" },
+        image: {
+          src: "https://ik.imagekit.io/unfiniti/mudanzas-reverte/scooter-estacionado-en-una-calle-urbana-transporte-sostenible-ecomovilidad.jpg?w-1024&h-1024",
+          alt: { es: "Transporte de motos Madrid Cádiz" }
+        }
       },
       {
-        title: { es: "Transporte de motos Madrid ↔ Cádiz" },
+        title: { es: "Portes baratos Madrid y Cádiz" },
         description: {
-          es: "Traslado especializado de motos con anclajes seguros y precios ajustados en la misma ruta de mudanzas compartidas."
+          es: "Portes y mudanzas económicas para particulares. Presupuestos rápidos, fechas flexibles y opciones low-cost."
         },
-        tags: [{ es: "transporte de motos" }, { es: "mudanzas Cádiz Madrid" }],
-        link: "/servicios",
-        linkText: { es: "Precio" }
+        tags: [{ es: "portes baratos" }],
+        link: "/contacto#contact-form-1",
+        linkText: { es: "Solicitar presupuesto" },
+        image: {
+          src: "https://ik.imagekit.io/unfiniti/mudanzas-reverte/hombre-anonimo-con-cajas-de-carton%20(1).jpg?w-1024&h-1024",
+          alt: { es: "Portes baratos Madrid y Cádiz" }
+        }
       }
     ]
   },
@@ -236,30 +259,42 @@ export default defineEventHandler(() => ({
 },
 
 
-    // HEROCUSTOM
-    {
-      customComponent: "herocustom",
-      id: "herocustom",
-      type: "hero",
-      content: {
-        eyebrow: { es: "Tu bolsillo lo nota" },
-        title: { es: "Compartimos viaje, compartimos gastos" },
-        subtitle: {
-          es: "La idea es simple: si otro propietario va en tu misma ruta, viajáis juntos. Menos coste, mismo cuidado. Así salen los números."
+
+
+        // HEROCustom
+        {
+          customComponent: "herocustom",
+          id: "herocustom-gray",
+          type: "hero",
+          content: {
+            eyebrow: { es: "Servicios de mudanza y transporte" },
+            title: { es: "Mudanzas compartidas, guardamuebles en Cádiz y transporte de motos" },
+            subtitle: {
+              es: "Portes y mudanzas económicas entre Madrid y Chiclana (Cádiz). Ahorra con mudanzas colectivas/compartidas, guarda tus muebles con seguridad en Cádiz y envía tu moto a nivel nacional con tarifas ajustadas."
+            },
+            buttons: [
+              { text: { es: "Pedir presupuesto" }, link: "/contacto#contact-form-1", style: "primary" },
+              { text: { es: "Cómo funciona" }, link: "/sobre", style: "secondary" }
+            ],
+            image: { src: "https://ik.imagekit.io/unfiniti/mudanzas-reverte/WhatsApp%20Image%202025-09-12%20at%2010.42.19.jpeg?w-1024&h-1024", alt: { es: "Camión de mudanzas Cádiz Madrid" } }
+          },
+          style: {
+            paddingTop: "large",
+            paddingBottom: "large",
+            textAlignment: "left",
+            gridMaxWidth: "6xl",
+            fullHeight: true,   // ← desactiva pantalla completa
+            minHeight: 620       // ← altura mínima 
+          },
+          settings: {
+            customId: "herocustom-gray",
+            customClass:
+              "[&_p]:pl-4 sm:[&_p]:pl-6 lg:[&_p]:pl-8 xl:[&_p]:pl-12 " +
+              "[&_h1]:pl-4 sm:[&_h1]:pl-6 lg:[&_h1]:pl-8 xl:[&_h1]:pl-12 " +
+              "[&_div.flex]:pl-4 sm:[&_div.flex]:pl-6 lg:[&_div.flex]:pl-8 xl:[&_div.flex]:pl-12 " +
+              "[&_img]:!rounded-none [&_.rounded]:!rounded-none [&_.rounded-md]:!rounded-none [&_.rounded-lg]:!rounded-none [&_.rounded-xl]:!rounded-none [&_.rounded-2xl]:!rounded-none [&_.overflow-hidden]:!overflow-visible"
+          }
         },
-        buttons: [
-          { text: { es: "Calcular precio" }, link: "/contacto#contact-form-1", style: "primary" },
-          { text: { es: "Más sobre nosotros" }, link: "/sobre", style: "secondary" }
-        ],
-        image: { src: "https://picsum.photos/800/600", alt: { es: "Portes compartidos Madrid Cádiz" } }
-      },
-      style: { paddingTop: "large", paddingBottom: "large", textAlignment: "left", gridMaxWidth: "6xl" },
-      settings: {
-        customId: "herocustom",
-        customClass:
-          "[&_img]:!rounded-none [&_.rounded]:!rounded-none [&_.rounded-md]:!rounded-none [&_.rounded-lg]:!rounded-none [&_.rounded-xl]:!rounded-none [&_.rounded-2xl]:!rounded-none [&_.overflow-hidden]:!overflow-visible"
-      }
-    },
 
   // CTA 4 
 {

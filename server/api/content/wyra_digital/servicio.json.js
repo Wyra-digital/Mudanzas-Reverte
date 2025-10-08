@@ -29,14 +29,14 @@ export default defineEventHandler(() => ({
           { text: { es: "Pedir presupuesto" }, link: "/contacto#contact-form-1", style: "primary" },
           { text: { es: "Cómo funciona" }, link: "/sobre", style: "secondary" }
         ],
-        image: { src: "https://picsum.photos/800/600", alt: { es: "Camión de mudanzas Cádiz Madrid" } }
+        image: { src: "https://ik.imagekit.io/unfiniti/mudanzas-reverte/WhatsApp%20Image%202025-09-12%20at%2010.42.19.jpeg?w-1024&h-1024", alt: { es: "Camión de mudanzas Cádiz Madrid" } }
       },
       style: {
         paddingTop: "large",
         paddingBottom: "large",
         textAlignment: "left",
         gridMaxWidth: "6xl",
-        fullHeight: false,   // ← desactiva pantalla completa
+        fullHeight: true,   // ← desactiva pantalla completa
         minHeight: 620       // ← altura mínima 
       },
       settings: {
@@ -110,7 +110,7 @@ export default defineEventHandler(() => ({
       // FEATURES 32 
       {
         customComponent: "features32",
-        id: "features-32-servicios",
+        id: "portfolio",
         type: "portfolio",
         content: {
           eyebrow: { es: "Para cada caso" },
@@ -127,7 +127,11 @@ export default defineEventHandler(() => ({
               },
               tags: [{ es: "mudanzas compartidas" }, { es: "portes compartidos" }],
               link: "#mudanzas-compartidas",
-              linkText: { es: "Ver detalles" }
+              linkText: { es: "Ver detalles" },
+              image: {
+                src: "https://ik.imagekit.io/unfiniti/mudanzas-reverte/WhatsApp%20Image%202025-09-12%20at%2010.42.19.jpeg?w-1024&h-1024",
+                alt: { es: "Mudanzas compartidas Madrid Cádiz" }
+              }
             },
             {
               title: { es: "Guardamuebles en Cádiz" },
@@ -136,7 +140,11 @@ export default defineEventHandler(() => ({
               },
               tags: [{ es: "guardamuebles Cádiz" }, { es: "Chiclana" }],
               link: "#guardamuebles",
-              linkText: { es: "Tarifas guardamuebles" }
+              linkText: { es: "Tarifas guardamuebles" },
+              image: {
+                src: "https://ik.imagekit.io/unfiniti/mudanzas-reverte/Captura%20de%20pantalla%202025-10-08%20090101.png?w-1024&h-1024",
+                alt: { es: "Guardamuebles en Chiclana" }
+              }
             },
             {
               title: { es: "Transporte de motos nacional" },
@@ -145,7 +153,11 @@ export default defineEventHandler(() => ({
               },
               tags: [{ es: "transporte de motos" }],
               link: "#transporte-motos",
-              linkText: { es: "Precio aproximado" }
+              linkText: { es: "Precio aproximado" },
+              image: {
+                src: "https://ik.imagekit.io/unfiniti/mudanzas-reverte/scooter-estacionado-en-una-calle-urbana-transporte-sostenible-ecomovilidad.jpg?w-1024&h-1024",
+                alt: { es: "Transporte de motos Madrid Cádiz" }
+              }
             },
             {
               title: { es: "Portes baratos Madrid y Cádiz" },
@@ -154,7 +166,11 @@ export default defineEventHandler(() => ({
               },
               tags: [{ es: "portes baratos" }],
               link: "/contacto#contact-form-1",
-              linkText: { es: "Solicitar presupuesto" }
+              linkText: { es: "Solicitar presupuesto" },
+              image: {
+                src: "https://ik.imagekit.io/unfiniti/mudanzas-reverte/hombre-anonimo-con-cajas-de-carton%20(1).jpg?w-1024&h-1024",
+                alt: { es: "Portes baratos Madrid y Cádiz" }
+              }
             }
           ]
         },
@@ -169,12 +185,13 @@ export default defineEventHandler(() => ({
           enableViewAll: true
         },
         settings: {
-          customId: "features-32-servicios",
+          customId: "features-32",
           customClass:
-           
+            "[&>div.absolute.inset-0]:!bg-[#EBEBEB] " +
             "[&_img]:!rounded-none [&_.rounded]:!rounded-none [&_.rounded-md]:!rounded-none [&_.rounded-lg]:!rounded-none [&_.rounded-xl]:!rounded-none [&_.rounded-2xl]:!rounded-none [&_.overflow-hidden]:!overflow-visible"
         }
       },
+      
 
     // GALLERY CUSTOM 1 
     {

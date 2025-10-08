@@ -36,7 +36,7 @@
                         <div>
                            <!-- icono -->
                             <div class="mb-6">
-                            <Icon v-if="card.icon" :name="card.icon" class="w-12 h-12 text-primary" />
+                            <Icon v-if="card.icon" :name="card.icon" class="!w-12 !h-12 text-primary" />
                             </div>
                             <!-- titulo tarjeta -->
                             <h3 class="text-xl font-semibold tracking-tight">
